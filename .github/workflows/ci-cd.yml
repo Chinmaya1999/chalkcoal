@@ -122,14 +122,16 @@ jobs:
           printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -t ed25519 "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
-      - name: Ship deploy files
+      - name: Ship deploy script
         run: |
-          scp -i ~/.ssh/id_deploy deploy/docker-compose.yml deploy/Caddyfile deploy/deploy.sh \
-            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/opt/chalkcoal/"
+          scp -i ~/.ssh/id_deploy deploy/deploy.sh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:chalkcoal/"
       - name: Deploy
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
-            "echo '${{ secrets.DOCKERHUB_TOKEN }}' | docker login -u '${{ secrets.DOCKERHUB_USERNAME }}' --password-stdin >/dev/null && bash /opt/chalkcoal/deploy.sh ${{ needs.image.outputs.tag }}"
+          # The token goes over stdin so it never appears in the server's process list; logout removes it afterwards.
+          printf '%s' "$DOCKERHUB_TOKEN" | ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            "docker login -u '${{ secrets.DOCKERHUB_USERNAME }}' --password-stdin >/dev/null && trap 'docker logout >/dev/null' EXIT && bash chalkcoal/deploy.sh '${{ env.IMAGE }}:${{ needs.image.outputs.tag }}'"
       - name: Post-deploy smoke test
         run: |
           curl -fsS --retry 5 --retry-delay 5 https://api.chalkcoal.com/api/health

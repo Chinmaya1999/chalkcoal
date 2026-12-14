@@ -13,9 +13,8 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   if (this.isModified('password')) this.password = await bcrypt.hash(this.password, 12);
-  next();
 });
 userSchema.methods.matches = function (plain) {
   return bcrypt.compare(plain, this.password);

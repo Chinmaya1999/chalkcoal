@@ -36,9 +36,8 @@ productSchema.virtual('stock').get(function () {
 productSchema.set('toJSON', { virtuals: true, flattenMaps: true });
 productSchema.index({ name: 'text', description: 'text', type: 'text' });
 
-productSchema.pre('validate', function (next) {
+productSchema.pre('validate', function () {
   if (!this.slug) this.slug = `${this.gender}-${this.name}-${this.sku}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-  next();
 });
 
 export default mongoose.model('Product', productSchema);

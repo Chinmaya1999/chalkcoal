@@ -50,7 +50,7 @@ r.put('/settings', wrap(async (req, res) => {
       image: z.string().max(300).regex(/^(\/uploads\/[\w.-]+)?$/),
     }).optional(),
   }).parse(req.body);
-  const doc = await Setting.findOneAndUpdate({ key: 'site' }, { $set: body }, { new: true, upsert: true });
+  const doc = await Setting.findOneAndUpdate({ key: 'site' }, { $set: body }, { returnDocument: 'after', upsert: true });
   clearRatesCache();
   res.json(doc);
 }));
@@ -116,7 +116,7 @@ r.patch('/products/:id/stock', wrap(async (req, res) => {
   const out = await Product.findOneAndUpdate(
     { _id: req.params.id },
     { $set: { 'variants.$[v].stock': stock } },
-    { arrayFilters: [{ 'v.size': size, 'v.color': color }], new: true }
+    { arrayFilters: [{ 'v.size': size, 'v.color': color }], returnDocument: 'after' }
   );
   res.json(out);
 }));
@@ -176,7 +176,7 @@ const couponSchema = z.object({
 });
 r.get('/coupons', wrap(async (_req, res) => res.json(await Coupon.find().sort('-createdAt'))));
 r.post('/coupons', wrap(async (req, res) => res.status(201).json(await Coupon.create(couponSchema.parse(req.body)))));
-r.put('/coupons/:id', wrap(async (req, res) => res.json(await Coupon.findByIdAndUpdate(req.params.id, couponSchema.partial().parse(req.body), { new: true }))));
+r.put('/coupons/:id', wrap(async (req, res) => res.json(await Coupon.findByIdAndUpdate(req.params.id, couponSchema.partial().parse(req.body), { returnDocument: 'after' }))));
 r.delete('/coupons/:id', wrap(async (req, res) => { await Coupon.findByIdAndDelete(req.params.id); res.json({ ok: true }); }));
 
 r.get('/subscribers', wrap(async (_req, res) => res.json(await Subscriber.find().sort('-createdAt'))));
