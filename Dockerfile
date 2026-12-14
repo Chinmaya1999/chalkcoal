@@ -17,6 +17,8 @@ RUN npm ci --omit=dev --no-audit --no-fund
 FROM node:22-slim
 ENV NODE_ENV=production PORT=5050
 RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
+# The app only runs `node`; the npm bundled with the base image is unused and brings its own CVEs.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /app/server
 COPY --from=deps /app/server/node_modules ./node_modules
 COPY server/package.json ./
