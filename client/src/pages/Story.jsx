@@ -3,6 +3,7 @@ import { Newsletter } from '../components/Layout';
 import Reveal from '../components/Reveal';
 import Fabric3D from '../components/Fabric3D';
 import { DesignDetails, Packaging } from '../components/Details';
+import Material from '../components/Material';
 import { useSeo } from '../seo';
 
 const CHAPTERS = [
@@ -31,7 +32,9 @@ export default function Story() {
         <Reveal style={{ textAlign: 'center', marginTop: 56 }}><Link to="/shop" className="btn">Shop the collection</Link></Reveal>
       </section>
       <section className="wrap" style={{ paddingBottom: 96 }}>
-        <div className="sec-title"><h2>Key design details</h2><hr /></div>
+        <div className="sec-title"><h2>Fabric technology</h2><small>Material quality</small><hr /></div>
+        <Material />
+        <div className="sec-title" style={{ marginTop: 64 }}><h2>Key design details</h2><hr /></div>
         <DesignDetails />
         <div className="sec-title" style={{ marginTop: 64 }}><h2>Packaging &amp; branding</h2><hr /></div>
         <Packaging />
