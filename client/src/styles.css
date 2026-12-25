@@ -912,3 +912,148 @@ a, button, .pill, .size, .swatch, .radio { touch-action: manipulation; }
 
 @media (max-width: 1200px) { .mat-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .mat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .mat-card { min-height: 190px; padding: 20px 14px; } .mat-feature { grid-template-columns: 1fr; } .mat-layers { margin: 0 20px 20px 0; } }
+
+/* ───────── THE CHALK&COAL FABRIC EXPERIENCE (components/fabric) ───────── */
+.fe { --fe-ink: #050505; --fe-line: rgba(243, 241, 236, 0.14); }
+.fe-hold { min-height: 100vh; background: #050505; }
+.fe-sec-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 5vw, 56px); max-width: 720px; }
+.fe-sec-head h2 { font-size: clamp(34px, 6vw, 84px); font-weight: 200; letter-spacing: 0.06em; }
+.fe-sec-head p { margin: 0; max-width: 46ch; color: var(--soft); }
+.fe-sec-head.light { color: var(--chalk); } .fe-sec-head.light p { color: #a8a69f; }
+
+/* 01 — the 100 wash challenge (pinned) */
+.fe-wash { background: #030303; color: var(--chalk); position: relative; overflow: clip; }
+.fe-pin { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.fe-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 48% at 50% 42%, rgba(255, 255, 255, 0.13), transparent 70%); pointer-events: none; }
+.fe-grain { position: absolute; inset: 0; opacity: 0.07; background: url('/textures/fabric-macro.jpg') center / 420px; mix-blend-mode: overlay; pointer-events: none; }
+.fe-head > :last-child { display: none; }
+@media (min-width: 640px) { .fe-head > :last-child { display: block; } }
+.fe-head { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--pad); color: #a8a69f; }
+.fe-tee { position: absolute; z-index: 2; left: 50%; top: 14%; width: min(58vw, 38vh * 0.8 + 120px, 360px); aspect-ratio: 4 / 5; transform: translateX(-50%); perspective: 900px; }
+.fe-float { width: 100%; height: 100%; animation: fe-float 6s ease-in-out infinite; transform-style: preserve-3d; }
+.fe-float img, .fe-float svg { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.95) contrast(1.1); -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 55%, transparent 100%); }
+.fe-float svg { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.8)); -webkit-mask-image: none; mask-image: none; }
+@keyframes fe-float { 50% { transform: translateY(-14px) rotateZ(-0.6deg); } }
+.fe-rip { position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; margin: -35% 0 0 -35%; border: 1px solid rgba(243, 241, 236, 0.3); border-radius: 50%; opacity: 0; pointer-events: none; }
+.fe-count { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 22%; display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 4px 12px; }
+.fe-count small { grid-column: 1 / -1; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #a8a69f; }
+.fe-count b { font-size: clamp(88px, 22vw, 260px); font-weight: 200; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.fe-of { font-size: clamp(16px, 2.4vw, 30px); font-weight: 200; color: #a8a69f; letter-spacing: 0.1em; }
+.fe-bar { grid-column: 1 / -1; display: block; height: 1px; background: var(--fe-line); margin-top: 14px; }
+.fe-bar u { display: block; height: 100%; background: var(--chalk); transform-origin: left; transform: scaleX(0); will-change: transform; }
+.fe-lens { position: absolute; z-index: 2; left: 50%; top: 12%; width: min(86vw, 62vh); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; overflow: hidden; background: #0a0a0a url('/textures/fabric-macro.jpg') center / cover; box-shadow: 0 0 0 1px var(--fe-line), 0 40px 80px rgba(0, 0, 0, 0.7); will-change: clip-path; }
+.fe-lensin { position: absolute; inset: 0; transform: scale(1.5); will-change: transform; }
+.fe-cloth { position: absolute; inset: 0; }
+.fe-lens-tag { position: absolute; left: 0; right: 0; bottom: 14%; padding: 0 12%; text-align: center; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #cfcdc7; text-shadow: 0 1px 8px #000; z-index: 2; }
+.fe-caps { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 7%; }
+.fe-cap { margin: 0; max-width: 34ch; font-size: clamp(15px, 1.8vw, 20px); font-weight: 300; color: #d8d6d0; line-height: 1.5; }
+.fe-caps .fe-cap:nth-child(2) { position: absolute; left: 0; bottom: 0; }
+.fe-tag { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 var(--pad); opacity: 0; visibility: hidden; text-align: center; align-items: center; background: radial-gradient(ellipse at center, rgba(3, 3, 3, 0.55), #030303 75%); }
+.fe-tag h2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.28em; font-size: clamp(34px, 8.4vw, 132px); font-weight: 200; letter-spacing: 0.04em; line-height: 1.05; max-width: 16ch; }
+.fe-w { display: inline-block; overflow: hidden; padding-bottom: 0.08em; }
+.fe-w > span { display: inline-block; will-change: transform; }
+.fe-cap3 { max-width: 52ch; font-size: clamp(13px, 1.4vw, 16px); color: #a8a69f; }
+.fe-cta { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center; }
+.fe-cta .link { color: var(--chalk); }
+@media (min-width: 900px) {
+  .fe-tee { left: 29%; top: 9%; width: min(36vw, 68vh * 0.8, 520px); }
+  .fe-count { left: auto; right: var(--pad); bottom: 30%; width: 44%; }
+  .fe-lens { left: 29%; top: 11%; width: min(66vh, 40vw); }
+  .fe-caps { left: auto; right: var(--pad); width: 44%; bottom: 14%; }
+}
+/* reduced motion / no-JS-scroll fallback: a calm stacked layout in the final state */
+.fe-wash.is-static .fe-pin { height: auto; min-height: 0; display: block; padding-bottom: 72px; }
+.fe-wash.is-static .fe-head { position: relative; }
+.fe-wash.is-static .fe-tee, .fe-wash.is-static .fe-count, .fe-wash.is-static .fe-caps, .fe-wash.is-static .fe-tag { position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; transform: none; margin: 24px auto 0; opacity: 1; visibility: visible; background: none; width: min(76vw, 340px); }
+.fe-wash.is-static .fe-count { width: auto; padding: 0 var(--pad); }
+.fe-wash.is-static .fe-caps { width: auto; padding: 0 var(--pad); }
+.fe-wash.is-static .fe-cap:first-child, .fe-wash.is-static .fe-lens { display: none; }
+.fe-wash.is-static .fe-caps .fe-cap:nth-child(2) { position: static; display: block; }
+.fe-wash.is-static .fe-tag { width: auto; }
+.fe-wash.is-static .fe-float { animation: none; }
+.fe-wash.is-static [data-word] { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fe-float { animation: none; } }
+
+/* 02 — fabric technology cards */
+.fe-cards { background: var(--chalk); padding-block: clamp(72px, 10vw, 150px); }
+.fe-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+.fe-card { background: #0a0a0a; color: var(--chalk); position: relative; overflow: hidden; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.fe-card.is-on { transform: translateY(-4px); box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.7); }
+.fe-card-btn { display: grid; gap: 10px; text-align: left; width: 100%; padding: 22px 22px 24px; min-height: 340px; align-content: end; position: relative; }
+.fe-card-btn:focus-visible { outline: 1px solid var(--chalk); outline-offset: -6px; }
+.fe-num { position: absolute; top: 18px; left: 22px; font-size: 11px; letter-spacing: 0.22em; color: var(--ash); }
+.fe-plus { position: absolute; top: 14px; right: 20px; font-size: 22px; font-weight: 200; color: var(--ash); transition: transform 0.4s var(--ease); }
+.fe-card.is-on .fe-plus { transform: rotate(90deg); color: var(--chalk); }
+.fe-art { position: absolute; top: 40px; left: 0; right: 0; height: 150px; display: grid; place-items: center; }
+.fe-art svg { width: 78%; max-width: 260px; height: auto; overflow: visible; fill: none; stroke: var(--chalk); stroke-width: 1.5; stroke-linecap: round; opacity: 0.85; }
+.fe-card h3 { font-size: 13px; font-weight: 500; letter-spacing: 0.2em; line-height: 1.5; }
+.fe-card p { margin: 0; font-size: 13px; line-height: 1.55; color: #b9b7b0; max-width: 36ch; }
+.fe-panel { overflow: hidden; }
+.fe-panel p { padding: 0 22px 24px; font-size: 14px; color: var(--chalk); border-top: 1px solid var(--fe-line); padding-top: 16px; margin: 0 22px; padding-inline: 0; max-width: none; }
+/* illustration motion — paused until the card is active, so idle cards cost nothing */
+.fe-card svg * { animation-play-state: paused; }
+.fe-card.is-on svg * { animation-play-state: running; }
+.fe-a-wave { stroke-dasharray: 160 40; animation: fe-dash 3s linear infinite; } .fe-a-wave.b { opacity: 0.4; animation-duration: 4.5s; animation-direction: reverse; }
+.fe-a-dot { fill: var(--chalk); stroke: none; animation: fe-pulse 2.4s ease-in-out infinite; transform-origin: 80px 55px; }
+@keyframes fe-dash { to { stroke-dashoffset: -400; } }
+@keyframes fe-pulse { 50% { transform: scale(2.2); opacity: 0.35; } }
+.fe-a-air { stroke-dasharray: 40 30; animation: fe-dash 2.2s linear infinite; animation-delay: var(--d); opacity: 0.8; }
+.fe-a-line { opacity: 0.5; }
+.fe-a-smoke { animation: fe-smoke 3s ease-in infinite; animation-delay: var(--d); opacity: 0; }
+@keyframes fe-smoke { 0% { transform: translateY(-50px) scale(1.3); opacity: 0; } 30% { opacity: 0.9; } 90% { transform: translateY(2px) scale(0.4); opacity: 0.6; } 100% { opacity: 0; } }
+.fe-a-shield { opacity: 0.9; }
+.fe-a-germ { animation: fe-germ 3s ease-in infinite; animation-delay: var(--d); transform-box: fill-box; transform-origin: center; }
+@keyframes fe-germ { 0%, 30% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(0.1); opacity: 0; } }
+.fe-a-drop { animation: fe-dry 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes fe-dry { 0% { transform: scale(1); opacity: 1; } 80%, 100% { transform: scale(0.25); opacity: 0; } }
+.fe-a-steam { animation: fe-steam 2.6s ease-out infinite; animation-delay: var(--d); opacity: 0; }
+@keyframes fe-steam { 30% { opacity: 0.8; } to { transform: translateY(-14px); opacity: 0; } }
+.fe-a-bead { fill: var(--chalk); stroke: none; animation: fe-roll 2.8s cubic-bezier(0.5, 0, 0.9, 0.6) infinite; animation-delay: var(--d); opacity: 0; }
+@keyframes fe-roll { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 80% { transform: translate(100px, -17px); opacity: 1; } to { transform: translate(112px, 30px); opacity: 0; } }
+.fe-extra { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
+.fe-extra li { display: flex; gap: 16px; align-items: center; padding: 18px 22px; border: 1px solid var(--line); }
+.fe-extra svg { width: 36px; height: 36px; flex: none; color: var(--coal); }
+.fe-extra b { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+.fe-extra span { font-size: 13px; color: var(--soft); }
+@media (min-width: 640px) { .fe-grid { grid-template-columns: repeat(2, 1fr); } .fe-extra { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .fe-grid { grid-template-columns: repeat(3, 1fr); } .fe-card-btn { min-height: 400px; } }
+@media (prefers-reduced-motion: reduce) { .fe-card, .fe-plus { transition: none; } .fe-card svg * { animation: none !important; } }
+
+/* 03 — the laboratory */
+.fe-lab { background: #080808; color: var(--chalk); padding-block: clamp(72px, 10vw, 150px); }
+.fe-note { max-width: 70ch; margin: 0 0 28px; padding: 12px 16px; border-left: 2px solid var(--chalk); background: rgba(243, 241, 236, 0.05); font-size: 13px; color: #cfcdc7; }
+.fe-note b { color: var(--chalk); }
+.fe-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
+.fe-tabs::-webkit-scrollbar { display: none; }
+.fe-tabs button { flex: none; height: 44px; padding: 0 22px; border: 1px solid var(--fe-line); font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #cfcdc7; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+.fe-tabs button:hover { border-color: var(--chalk); }
+.fe-tabs button.on { background: var(--chalk); color: var(--coal); border-color: var(--chalk); }
+.fe-tabs button:focus-visible { outline: 1px solid var(--chalk); outline-offset: 3px; }
+.fe-stage { position: relative; background: #0f0f0e; border: 1px solid var(--fe-line); aspect-ratio: 4 / 3; overflow: hidden; }
+.fe-stage-in, .fe-canvas, .fe-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fe-badge { position: absolute; z-index: 3; top: 12px; left: 12px; padding: 5px 10px; background: var(--chalk); color: var(--coal); font-size: 10px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; pointer-events: none; }
+.fe-cap-lab { margin: 16px 0 0; max-width: 60ch; color: #cfcdc7; min-height: 3.2em; }
+.fe-compare { position: absolute; inset: 0; touch-action: pan-y; }
+.fe-cmp { position: absolute; inset: 0; background: var(--c) url('/textures/fabric-macro.jpg') center / 520px; background-blend-mode: multiply; display: flex; align-items: flex-end; padding: 18px; }
+.fe-cmp span { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #e7e5df; text-shadow: 0 1px 6px #000; }
+.fe-cmp-a { --c: #101010; }
+.fe-cmp-b { --c: #7b7a77; clip-path: inset(0 calc(100% - var(--v)) 0 0); }
+.fe-cmp-a span { margin-left: auto; }
+.fe-handle { position: absolute; top: 0; bottom: 0; left: var(--v); width: 2px; margin-left: -1px; background: var(--chalk); pointer-events: none; }
+.fe-handle::after { content: '↔'; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px; display: grid; place-items: center; border-radius: 50%; background: var(--chalk); color: var(--coal); font-size: 18px; }
+.fe-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.fe-compare:focus-within .fe-handle::after { outline: 2px solid var(--chalk); outline-offset: 3px; }
+@media (min-width: 900px) { .fe-stage { aspect-ratio: 16 / 8; } }
+
+/* 04 — product showcase */
+.fe-shop { background: var(--chalk); padding-block: clamp(72px, 10vw, 140px); }
+.fe-tabs.ink button { color: var(--coal); border-color: var(--line); }
+.fe-tabs.ink button:hover { border-color: var(--coal); }
+.fe-tabs.ink button.on { background: var(--coal); color: var(--chalk); border-color: var(--coal); }
+.fe-tabs.ink button:focus-visible { outline-color: var(--coal); }
+.fe-shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 12px; margin-top: 28px; min-height: 360px; }
+.fe-reveal { will-change: clip-path; }
+.fe-shop-cta { margin-top: 48px; text-align: center; }
+@media (min-width: 900px) { .fe-shop-grid { grid-template-columns: repeat(4, 1fr); gap: 32px 18px; } }
+@media (prefers-reduced-motion: reduce) { .fe-tabs button { transition: none; } }
+@media (max-width: 480px) { .fe-tabs button { padding: 0 14px; letter-spacing: 0.16em; } }

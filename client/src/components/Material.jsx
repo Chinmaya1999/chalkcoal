@@ -1,10 +1,10 @@
 import Reveal from './Reveal';
 import Tilt from './Tilt';
 
-const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
+export const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
 
 // One line-icon per function (viewBox 48x48)
-const ICONS = {
+export const ICONS = {
   thermo: <><path d="M20 28V10a4 4 0 0 1 8 0v18a8 8 0 1 1-8 0Z" {...S} /><path d="M24 14v18" {...S} /></>,
   cool: <><path d="M24 6v36M8 15l32 18M8 33l32-18" {...S} /><path d="M20 8l4 4 4-4M20 40l4-4 4 4" {...S} /></>,
   odour: <><path d="M14 34c-4-6 4-8 0-14M24 36c-4-6 4-8 0-14M34 34c-4-6 4-8 0-14" {...S} /><path d="M10 42h28" {...S} /></>,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Fabric3D from '../components/Fabric3D';
 import HeroSlider from '../components/HeroSlider';
@@ -10,6 +10,8 @@ import { Newsletter } from '../components/Layout';
 import { useApp } from '../store';
 import { api } from '../api';
 import { useSeo } from '../seo';
+
+const FabricExperience = lazy(() => import('../components/fabric'));
 
 const COLOURS = [
   ['Chalk', '#ece8df', 'Clean. Modern. Versatile.'],
@@ -56,6 +58,9 @@ export default function Home() {
       <h1 className="sr-only">Chalk&amp;Coal — minimal, purposeful everyday essentials, designed in London</h1>
       <HeroSlider />
       <TrustBar />
+
+      {/* The Chalk&Coal fabric experience — 100-wash story, technology, lab, products (code-split) */}
+      <Suspense fallback={<div className="fe-hold" aria-hidden />}><FabricExperience /></Suspense>
 
       <div className="statement" aria-hidden><div className="marquee">{[...WORDS, ...WORDS, ...WORDS].map((w, i) => <span key={i}>{w}</span>)}</div></div>
 
