@@ -624,7 +624,7 @@ details.acc ul { padding-left: 18px; }
    MOBILE HARDENING — all phones (small, large, landscape, notched)
    ===================================================== */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
-body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }
 a, button, .pill, .size, .swatch, .radio { touch-action: manipulation; }
 .header { padding-top: env(safe-area-inset-top); }
 .hero-full { height: calc(100dvh - 34px); }
@@ -928,8 +928,8 @@ a, button, .pill, .size, .swatch, .radio { touch-action: manipulation; }
 .fe-grain { position: absolute; inset: 0; opacity: 0.07; background: url('/textures/fabric-macro.jpg') center / 420px; mix-blend-mode: overlay; pointer-events: none; }
 .fe-head > :last-child { display: none; }
 @media (min-width: 640px) { .fe-head > :last-child { display: block; } }
-.fe-head { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--pad); color: #a8a69f; }
-.fe-tee { position: absolute; z-index: 2; left: 50%; top: 14%; width: min(58vw, 38vh * 0.8 + 120px, 360px); aspect-ratio: 4 / 5; transform: translateX(-50%); perspective: 900px; }
+.fe-head { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 16px; padding: 88px var(--pad) 12px; color: #a8a69f; }
+.fe-tee { position: absolute; z-index: 2; left: 50%; top: 17%; width: min(58vw, 38vh * 0.8 + 120px, 360px); aspect-ratio: 4 / 5; transform: translateX(-50%); perspective: 900px; }
 .fe-float { width: 100%; height: 100%; animation: fe-float 6s ease-in-out infinite; transform-style: preserve-3d; }
 .fe-float img, .fe-float svg { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.95) contrast(1.1); -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 55%, transparent 100%); }
 .fe-float svg { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.8)); -webkit-mask-image: none; mask-image: none; }
@@ -941,7 +941,7 @@ a, button, .pill, .size, .swatch, .radio { touch-action: manipulation; }
 .fe-of { font-size: clamp(16px, 2.4vw, 30px); font-weight: 200; color: #a8a69f; letter-spacing: 0.1em; }
 .fe-bar { grid-column: 1 / -1; display: block; height: 1px; background: var(--fe-line); margin-top: 14px; }
 .fe-bar u { display: block; height: 100%; background: var(--chalk); transform-origin: left; transform: scaleX(0); will-change: transform; }
-.fe-lens { position: absolute; z-index: 2; left: 50%; top: 12%; width: min(86vw, 62vh); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; overflow: hidden; background: #0a0a0a url('/textures/fabric-macro.jpg') center / cover; box-shadow: 0 0 0 1px var(--fe-line), 0 40px 80px rgba(0, 0, 0, 0.7); will-change: clip-path; }
+.fe-lens { position: absolute; z-index: 2; left: 50%; top: 16%; width: min(86vw, 62vh); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; overflow: hidden; background: #0a0a0a url('/textures/fabric-macro.jpg') center / cover; box-shadow: 0 0 0 1px var(--fe-line), 0 40px 80px rgba(0, 0, 0, 0.7); will-change: clip-path; }
 .fe-lensin { position: absolute; inset: 0; transform: scale(1.5); will-change: transform; }
 .fe-cloth { position: absolute; inset: 0; }
 .fe-lens-tag { position: absolute; left: 0; right: 0; bottom: 14%; padding: 0 12%; text-align: center; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #cfcdc7; text-shadow: 0 1px 8px #000; z-index: 2; }
@@ -956,9 +956,9 @@ a, button, .pill, .size, .swatch, .radio { touch-action: manipulation; }
 .fe-cta { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center; }
 .fe-cta .link { color: var(--chalk); }
 @media (min-width: 900px) {
-  .fe-tee { left: 29%; top: 9%; width: min(36vw, 68vh * 0.8, 520px); }
+  .fe-tee { left: 29%; top: 13%; width: min(36vw, 68vh * 0.8, 520px); }
   .fe-count { left: auto; right: var(--pad); bottom: 30%; width: 44%; }
-  .fe-lens { left: 29%; top: 11%; width: min(66vh, 40vw); }
+  .fe-lens { left: 29%; top: 14%; width: min(62vh, 40vw); }
   .fe-caps { left: auto; right: var(--pad); width: 44%; bottom: 14%; }
 }
 /* reduced motion / no-JS-scroll fallback: a calm stacked layout in the final state */

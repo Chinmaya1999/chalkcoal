@@ -13,23 +13,16 @@ const SYMBOL = { GBP: '£ GBP', USD: '$ USD', EUR: '€ EUR', AED: 'AED' };
 export default function Layout() {
   const { count, setBagOpen, user, toast, settings, currency, setCurrency, currencies } = useApp();
   const [menu, setMenu] = useState(false);
-  const [hide, setHide] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hov, setHov] = useState(false);
   const loc = useLocation();
   const over = loc.pathname === '/' && !scrolled && !menu && !hov; // transparent header over the home hero
   const notes = settings?.announcements?.length ? settings.announcements : NOTES;
 
-  // header slides away while reading down, returns the moment you scroll up (or reach the top)
+  // the header stays pinned to the top while scrolling; it only turns solid once you leave the hero
   useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      if (Math.abs(y - last) < 8) return;
-      setHide(y > 240 && y > last);
-      last = y;
-    };
+    const on = () => setScrolled(window.scrollY > 40);
+    on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
@@ -44,7 +37,7 @@ export default function Layout() {
     <>
       <div className="announce"><div className="marquee">{[...notes, ...notes, ...notes, ...notes].map((n, i) => <span key={i}>{n}</span>)}</div></div>
       <FestivalBanner />
-      <header className={`header ${hide ? 'hide' : ''} ${over ? 'over' : ''}`} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+      <header className={`header ${over ? 'over' : ''}`} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
         <div className="wrap header-in">
           <nav className="nav">{LINKS.map(([to, l]) => <NavLink key={to} to={to}>{l}</NavLink>)}</nav>
           <button className="burger" onClick={() => setMenu(true)}>Menu</button>
