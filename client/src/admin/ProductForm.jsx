@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, money } from '../api';
 import { useApp } from '../store';
+import { FABRIC_TECH, TECH_IDS } from '../data/fabricTech';
 
 const SIZE_SETS = { Men: ['S', 'M', 'L', 'XL', 'XXL'], Women: ['XS', 'S', 'M', 'L', 'XL'], 'One size': ['One Size'] };
 const COLOURS = [{ name: 'Chalk', hex: '#ECE8DF' }, { name: 'Ash', hex: '#8B8A87' }, { name: 'Coal', hex: '#151515' }];
 const TYPES = ['Tee', 'Boxy Tee', 'Crop Tee', 'Long Sleeve', 'Tank', 'Bra', 'Hoodie', 'Crop Hoodie', 'Crewneck', 'Jogger', 'Flared Pant', 'Short', 'Cycling Short'];
 const CATS = [['tees', 'Tees'], ['sweats', 'Sweats & hoodies'], ['bottoms', 'Bottoms'], ['training', 'Training']];
 const DETAILS = ['18mm rubberised badge, left chest (tonal)', 'Printed neck label — no woven tag', 'Woven hem flag, 10mm, left side seam (6cm up)', 'Twin-needle topstitch, straight hem', 'Designed in London · Made in India', 'Packed in a recycled poly bag'];
-const blank = { name: '', sku: '', description: 'Minimal. Purposeful. Everyday essentials.', details: DETAILS, gender: 'men', category: 'tees', type: 'Tee', gsm: 240, note: '', price: '', priceOverrides: {}, colors: COLOURS, images: [], variants: [], featured: false, active: true };
+const blank = { name: '', sku: '', description: 'Minimal. Purposeful. Everyday essentials.', details: DETAILS, tech: TECH_IDS, gender: 'men', category: 'tees', type: 'Tee', gsm: 240, note: '', price: '', priceOverrides: {}, colors: COLOURS, images: [], variants: [], featured: false, active: true };
 
 // Rebuild the size × colour matrix while keeping any stock the admin already entered.
 const buildVariants = (colors, sizes, old, fill) =>
@@ -108,6 +109,15 @@ export default function ProductForm() {
           <div className="a-card stack">
             <h3>Details (one per line)</h3>
             <textarea className="input" rows={6} value={p.details.join('\n')} onChange={(e) => set({ details: e.target.value.split('\n').filter(Boolean) })} />
+          </div>
+
+          <div className="a-card stack">
+            <h3>Fabric technology</h3>
+            <span className="muted" style={{ fontSize: 12 }}>Ticked items are shown on this product’s page. Untick any that don’t apply to it.</span>
+            {FABRIC_TECH.map(([key, title]) => {
+              const on = (p.tech ?? TECH_IDS).includes(key);
+              return <label className="switch" key={key}><input type="checkbox" checked={on} onChange={() => set({ tech: TECH_IDS.filter((x) => (x === key ? !on : (p.tech ?? TECH_IDS).includes(x))) })} /> {title}</label>;
+            })}
           </div>
         </div>
 

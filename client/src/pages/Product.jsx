@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Garment, { photosFor } from '../components/Garment';
 import ProductCard from '../components/ProductCard';
+import ProductSpecs from '../components/ProductSpecs';
 import { useApp } from '../store';
 import { api } from '../api';
 import { useSeo } from '../seo';
@@ -80,6 +81,7 @@ export default function Product() {
           </div>
         </div>
       </div>
+      <ProductSpecs product={p} />
       {data.related.length > 0 && (
         <section style={{ paddingBottom: 120 }}>
           <div className="sec-head"><h2 style={{ fontSize: 14, fontWeight: 600, letterSpacing: '0.3em' }}>You may also like</h2></div>

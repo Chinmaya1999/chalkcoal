@@ -88,6 +88,7 @@ const productSchema = z.object({
   sku: z.string().min(1),
   description: z.string().default(''),
   details: z.array(z.string()).default([]),
+  tech: z.array(z.string()).max(12).optional(),
   gender: z.enum(['men', 'women']),
   category: z.enum(['tees', 'sweats', 'bottoms', 'training']),
   type: z.string().default(''),

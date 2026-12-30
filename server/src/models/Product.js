@@ -12,6 +12,8 @@ const productSchema = new mongoose.Schema(
     sku: { type: String, required: true, unique: true, uppercase: true, trim: true },
     description: { type: String, default: '' },
     details: [String],
+    // fabric technologies shown on the product page; every product has them all unless unticked in Admin
+    tech: { type: [String], default: () => ['thermo', 'cool', 'odour', 'germ', 'dry', 'repel', 'allergen', 'skin', 'hand'] },
     gender: { type: String, enum: ['men', 'women'], required: true },
     category: { type: String, enum: ['tees', 'sweats', 'bottoms', 'training'], required: true },
     type: { type: String, default: '' },
