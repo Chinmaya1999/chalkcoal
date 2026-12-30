@@ -35,6 +35,7 @@ export default function Layout() {
 
   return (
     <>
+      <div className="soon" role="note">Coming Soon</div>
       <div className="announce"><div className="marquee">{[...notes, ...notes, ...notes, ...notes].map((n, i) => <span key={i}>{n}</span>)}</div></div>
       <FestivalBanner />
       <header className={`header ${over ? 'over' : ''}`} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
